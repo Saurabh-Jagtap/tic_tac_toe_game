@@ -71,24 +71,6 @@ function App() {
     setDraw(false)
   }
 
-  // Helper function to get strike-through line coordinates
-  // const getStrikeCoordinates = (pattern: number[]) => {
-  //   const patternStr = pattern.join(',');
-
-  //   // Exact percentage coordinates for a perfect 1:1 square grid
-  //   switch (patternStr) {
-  //     case '0,1,2': return { x1: 5, y1: 16.5, x2: 95, y2: 16.5 }; // Top Row
-  //     case '3,4,5': return { x1: 5, y1: 50, x2: 95, y2: 50 };     // Middle Row
-  //     case '6,7,8': return { x1: 5, y1: 83.5, x2: 95, y2: 83.5 }; // Bottom Row
-  //     case '0,3,6': return { x1: 16.5, y1: 5, x2: 16.5, y2: 95 }; // Left Col
-  //     case '1,4,7': return { x1: 50, y1: 5, x2: 50, y2: 95 };     // Middle Col
-  //     case '2,5,8': return { x1: 83.5, y1: 5, x2: 83.5, y2: 95 }; // Right Col
-  //     case '0,4,8': return { x1: 8, y1: 8, x2: 92, y2: 92 };      // Diagonal \
-  //     case '2,4,6': return { x1: 92, y1: 8, x2: 8, y2: 92 };      // Diagonal /
-  //     default: return { x1: 0, y1: 0, x2: 0, y2: 0 };
-  //   }
-  // }
-
   const getStrikeLineClass = (pattern: number[]) => {
     const patternStr = pattern.join(',')
 
@@ -121,10 +103,7 @@ function App() {
         return ''
     }
   }
-
-  // const strikeCoords = winner ? getStrikeCoordinates(winner.pattern) : null
   const isWinnerX = winner?.winner === "X"
-  // const isWinnerO = winner?.winner === "O"
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center p-4 overflow-hidden">
@@ -175,8 +154,8 @@ function App() {
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 200, damping: 15 }}
                   className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-xl ${currPlayer === "X"
-                      ? "bg-gradient-to-br from-indigo-500 to-indigo-600 text-white shadow-lg shadow-indigo-500/50"
-                      : "bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-lg shadow-rose-500/50"
+                    ? "bg-gradient-to-br from-indigo-500 to-indigo-600 text-white shadow-lg shadow-indigo-500/50"
+                    : "bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-lg shadow-rose-500/50"
                     }`}
                 >
                   {currPlayer}
@@ -215,10 +194,10 @@ function App() {
                       }
                       transition={{ duration: 0.3 }}
                       className={`relative aspect-square w-full rounded-lg font-black text-2xl md:text-3xl transition-colors duration-300 ${isWinningCell
-                          ? cellPlayer === "X"
-                            ? "bg-gradient-to-br from-indigo-500/60 to-indigo-600/60 border-2 border-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.5)] z-10"
-                            : "bg-gradient-to-br from-rose-500/60 to-rose-600/60 border-2 border-rose-400 shadow-[0_0_15px_rgba(244,63,94,0.5)] z-10"
-                          : "bg-white/5 border border-white/10 hover:bg-white/10"
+                        ? cellPlayer === "X"
+                          ? "bg-gradient-to-br from-indigo-500/60 to-indigo-600/60 border-2 border-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.5)] z-10"
+                          : "bg-gradient-to-br from-rose-500/60 to-rose-600/60 border-2 border-rose-400 shadow-[0_0_15px_rgba(244,63,94,0.5)] z-10"
+                        : "bg-white/5 border border-white/10 hover:bg-white/10"
                         } ${!winner && !draw && "cursor-pointer"}`}
                       disabled={winner !== null || draw}
                     >
@@ -234,8 +213,8 @@ function App() {
                             exit={{ scale: 0, rotate: 180 }}
                             transition={{ type: "spring", stiffness: 200, damping: 15 }}
                             className={`${cell === "X"
-                                ? "bg-gradient-to-br from-indigo-400 to-indigo-500 text-white"
-                                : "bg-gradient-to-br from-rose-400 to-rose-500 text-white"
+                              ? "bg-gradient-to-br from-indigo-400 to-indigo-500 text-white"
+                              : "bg-gradient-to-br from-rose-400 to-rose-500 text-white"
                               } w-full h-full flex items-center justify-center rounded-xl shadow-lg`}
                           >
                             {cell}
@@ -248,29 +227,6 @@ function App() {
               </div>
 
               {/* Animated Strike-Through Line */}
-              {/* {winner && strikeCoords && (
-              <motion.svg
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.3 }}
-                className="absolute inset-0 w-full h-full pointer-events-none z-20"
-                viewBox="0 0 100 100"
-              >
-                <motion.line
-                  x1={strikeCoords.x1}
-                  y1={strikeCoords.y1}
-                  x2={strikeCoords.x2}
-                  y2={strikeCoords.y2}
-                  stroke="#fbbf24"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}
-                  filter="drop-shadow(0 0 4px rgba(251, 191, 36, 0.8))"
-                />
-              </motion.svg>
-            )} */}
               {winner && (
                 <motion.div
                   initial={{ scaleX: 0, opacity: 0 }}
@@ -295,8 +251,8 @@ function App() {
                     className="mb-3"
                   >
                     <div className={`text-center py-3 rounded-lg border-2 backdrop-blur-sm ${isWinnerX
-                        ? "bg-indigo-500/20 border-indigo-400/50"
-                        : "bg-rose-500/20 border-rose-400/50"
+                      ? "bg-indigo-500/20 border-indigo-400/50"
+                      : "bg-rose-500/20 border-rose-400/50"
                       }`}>
                       <motion.div
                         animate={{ scale: [1, 1.1, 1] }}
@@ -319,8 +275,8 @@ function App() {
                       <motion.div
                         key={i}
                         className={`fixed w-2 h-2 rounded-full pointer-events-none ${i % 2 === 0
-                            ? "bg-indigo-400"
-                            : "bg-rose-400"
+                          ? "bg-indigo-400"
+                          : "bg-rose-400"
                           }`}
                         initial={{
                           opacity: 1,
